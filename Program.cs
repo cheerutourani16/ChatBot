@@ -10,6 +10,11 @@ builder.Services.Configure<AzureOpenAISettings>(builder.Configuration.GetSection
 builder.Services.AddScoped<IOpenAIService, OpenAIService>();
 builder.Services.AddScoped<IChatbotService, ChatbotService>();
 
+// NLP and Analysis Services
+builder.Services.AddScoped<IIntentDetectionService, IntentDetectionService>();
+builder.Services.AddScoped<ISentimentAnalysisService, BasicSentimentAnalysisService>();
+builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
